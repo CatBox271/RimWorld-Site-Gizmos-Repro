@@ -1,8 +1,7 @@
-# 远古城市废墟与 Delta-V：轨道设施缺少操作按钮
+作者你好，我发现远古城市废墟与 RimExodus: Delta-V 存在兼容性问题，并且还可能和其他所有依赖 Harmony 对 MapParent.GetGizmos() 进行补丁来添加地点操作按钮的 Mod 产生冲突。
 
-RimWorld 1.7.5041 rev1065。登陆 Odyssey 废弃轨道平台（`OpportunitySite_AbandonedPlatform`）后，世界地图上仍有「定居」，但原版「放大」和 Delta-V「应急删除轨道地点」同时消失。
+原因是远古城市废墟重写了 Site.GetGizmos()，但没有保留对 base.GetGizmos() 的调用，导致原版的放大按钮和其他 Mod 添加的按钮一起消失了。
 
-两份存档的模组列表仅相差「远古城市废墟」，对应地点均已生成地图。
 
 - [异常：启用远古城市废墟](./存档/异常-启用远古城市废墟.rws) · 轨道枢纽ζ
 - [正常：未启用远古城市废墟](./存档/正常-未启用远古城市废墟.rws) · 新星轨道设施IX
